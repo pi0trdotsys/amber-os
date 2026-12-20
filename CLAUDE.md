@@ -42,6 +42,20 @@ Konfiguracja Niri: ~/.config/niri/config.kdl (KDL, auto-reload).
 5. Motyw AMBER: foot (palette), starship, DSEG7 (AUR: ttf-dseg), tapeta
 6. Waybar: zegar 7-seg, diody LED, CPU/RAM/temp/siec: GOTOWE. Tapeta: terminal SKALA z CRT (bin/make-wallpaper.py): GOTOWE
 7. Lab tools: openssh, git, python, ansible, tmux, btop, narzedzia sieciowe, monitoring
+8. install-apps.sh + install-base.sh wykonane 2026-12-20: zapora nftables (oneshot, status "inactive" = normalne, reguly w jadrze),
+   /boot 0077, klucz SSH laptopa, ssh-agent, gnome-keyring (PAM), paccache/fstrim, fonty Noto, mime w repo.
+   Haslo SSH NADAL wlaczone (brak authorized_keys). Klapa na zasilaczu: domyslnie usypia (uzytkownik wybral).
+   Pulpit ok. 480 MiB RAM (z portalem i keyringiem). Commit 6f15816.
+9. Wyglad (2026-12-20): konfiguracje GTK3/4 (adw-gtk3-dark + @define-color), fuzzel, mako, swaylock (tapeta), nwg-drawer,
+   foot (16 kolorow), starship, qt5ct/qt6ct (Fusion + paleta), btop, tmux, lazygit gotowe w repo.
+   Pakiety motywu (adw-gtk-theme, Papirus + papirus-folders yellow, Bibata-Modern-Amber, qt5ct/qt6ct): ./install-theme.sh.
+   Ochrona baterii: amber-battery-guard.timer (user, co 1 min; 15% / 8% / uspienie 4%). Klawisze F1-F12 + zasilanie: bin/amber-osd (OSD w mako), binds w niri; install-keys.sh (mpv-mpris, logind power key).
+   Waybar: privacy, UPD (checkupdates, co 1 h, sygnal 8), FW/VPN (co 30 s); zegar przeniesiony na prawo.
+   UWAGA: pkill -SIGUSR2 waybar po zmianie listy modulow dal PUSTY pasek; restartuj: pkill -x waybar; niri msg action spawn -- waybar
+10. GitHub (2026-12-20): repo pi0trdotsys/amber-os (publiczne), README.md (EN) + README.pl.md, zrzuty w docs/ (grim, obszar 3).
+   CI .github/workflows/ci.yml: shellcheck, ruff (ruff.toml, requirements-dev.txt), kontener Arch (niri/foot/fuzzel + parsery);
+   wspoldzielone workflowy pi0trdotsys/ci-workflows przypiete do SHA; dependabot (actions + pip). Lint lokalnie: actionlint, zizmor.
+   Zrzuty fuzzel i nwg-drawer dodac po ./install-theme.sh (bez Papirusa ikony sa kolorowe).
 
 ## Zasady pracy
 - Budzet RAM: caly pulpit bez przegladarki ma miescic sie w ok. 500-900 MB. Nie dodawaj demonow bez uzasadnienia.

@@ -1,0 +1,9 @@
+# Python w repo: generator tapety (bin/make-wallpaper*.py) i konfiguracja qutebrowsera.
+line-length = 110
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I", "EXE"]
+
+[lint.per-file-ignores]
+# qutebrowser wstrzykuje `c` i `config` do config.py
+"config/qutebrowser/config.py" = ["F821"]

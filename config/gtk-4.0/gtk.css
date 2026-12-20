@@ -1,0 +1,57 @@
+/* AMBER-OS: kolory GTK. Zrodlo: ~/amber/config/gtk-{3,4}.0/gtk.css (generowane identycznie).
+   GTK3: motyw adw-gtk3-dark czyta te same nazwane kolory co libadwaita (GTK4). */
+
+/* akcent: bursztyn */
+@define-color accent_color #FFB000;
+@define-color accent_bg_color #FFB000;
+@define-color accent_fg_color #090B0A;
+
+/* stany: alarm, OK, ostrzezenie */
+@define-color destructive_color #E5664F;
+@define-color destructive_bg_color #D64B32;
+@define-color destructive_fg_color #090B0A;
+@define-color success_color #8DB35F;
+@define-color success_bg_color #527B35;
+@define-color success_fg_color #FFD36A;
+@define-color warning_color #FFD36A;
+@define-color warning_bg_color #FFB000;
+@define-color warning_fg_color #090B0A;
+@define-color error_color #E5664F;
+@define-color error_bg_color #D64B32;
+@define-color error_fg_color #090B0A;
+
+/* powierzchnie: obudowa #090B0A, panel #171A15 */
+@define-color window_bg_color #171A15;
+@define-color window_fg_color #FFB000;
+@define-color view_bg_color #090B0A;
+@define-color view_fg_color #FFB000;
+@define-color headerbar_bg_color #12140F;
+@define-color headerbar_fg_color #FFB000;
+@define-color headerbar_border_color #4A3A12;
+@define-color headerbar_backdrop_color #0E100C;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.36);
+@define-color headerbar_darker_shade_color rgba(0, 0, 0, 0.9);
+@define-color sidebar_bg_color #12140F;
+@define-color sidebar_fg_color #FFB000;
+@define-color sidebar_backdrop_color #0E100C;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.25);
+@define-color secondary_sidebar_bg_color #0E100C;
+@define-color secondary_sidebar_fg_color #FFB000;
+@define-color card_bg_color rgba(255, 176, 0, 0.04);
+@define-color card_fg_color #FFB000;
+@define-color card_shade_color rgba(0, 0, 0, 0.36);
+@define-color dialog_bg_color #171A15;
+@define-color dialog_fg_color #FFB000;
+@define-color popover_bg_color #1D1F18;
+@define-color popover_fg_color #FFB000;
+@define-color popover_shade_color rgba(0, 0, 0, 0.25);
+@define-color thumbnail_bg_color #171A15;
+@define-color thumbnail_fg_color #FFB000;
+@define-color shade_color rgba(0, 0, 0, 0.36);
+@define-color scrollbar_outline_color rgba(0, 0, 0, 0.5);
+
+/* zaznaczony tekst jak inwersja na terminalu */
+selection, *:selected {
+    background-color: #FFB000;
+    color: #090B0A;
+}

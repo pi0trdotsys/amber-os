@@ -51,7 +51,14 @@ animations {
 }
 
 cursor {
+    xcursor-theme "Bibata-Modern-Amber"
+    xcursor-size 24
     hide-when-typing
+}
+
+// Aplikacje Qt w palecie AMBER (qt6ct; sqlitebrowser na Qt5 ma wlasny skrot z qt5ct).
+environment {
+    QT_QPA_PLATFORMTHEME "qt6ct"
 }
 
 hotkey-overlay {
@@ -83,14 +90,25 @@ binds {
     Mod+D hotkey-overlay-title="Uruchom: fuzzel" { spawn "fuzzel"; }
     Mod+P hotkey-overlay-title="Hasla: pass" { spawn "/home/piotr/amber/bin/amber-pass"; }
     Mod+Ctrl+V hotkey-overlay-title="Historia schowka" { spawn "sh" "-c" "cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"; }
-    Mod+Alt+L hotkey-overlay-title="Blokada: swaylock" { spawn "swaylock" "-f" "-c" "090B0A"; }
+    Mod+Alt+L hotkey-overlay-title="Blokada: swaylock" { spawn "swaylock" "-f"; }
 
-    // Klawisze multimedialne (hid_apple fnmode=3: bez Fn dzialaja jako multimedia).
-    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%+"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
-    XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
-    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "set" "5%+"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
+    // Gorny rzad MacBooka (hid_apple fnmode=3: bez Fn multimedia, z Fn zwykle F1-F12).
+    // F1/F2 ekran, F3 przeglad okien, F4 menu aplikacji, F5/F6 klawiatura,
+    // F7/F8/F9 odtwarzanie (MPRIS), F10/F11/F12 dzwiek, przycisk zasilania: wlogout.
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "/home/piotr/amber/bin/amber-osd" "bright-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "/home/piotr/amber/bin/amber-osd" "bright-down"; }
+    XF86LaunchA repeat=false { toggle-overview; }
+    XF86LaunchB repeat=false { spawn "nwg-drawer"; }
+    XF86KbdBrightnessUp   allow-when-locked=true { spawn "/home/piotr/amber/bin/amber-osd" "kbd-up"; }
+    XF86KbdBrightnessDown allow-when-locked=true { spawn "/home/piotr/amber/bin/amber-osd" "kbd-down"; }
+    XF86AudioPrev  allow-when-locked=true { spawn "/home/piotr/amber/bin/amber-osd" "prev"; }
+    XF86AudioPlay  allow-when-locked=true { spawn "/home/piotr/amber/bin/amber-osd" "play"; }
+    XF86AudioPause allow-when-locked=true { spawn "/home/piotr/amber/bin/amber-osd" "play"; }
+    XF86AudioNext  allow-when-locked=true { spawn "/home/piotr/amber/bin/amber-osd" "next"; }
+    XF86AudioMute        allow-when-locked=true { spawn "/home/piotr/amber/bin/amber-osd" "vol-mute"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "/home/piotr/amber/bin/amber-osd" "vol-down"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "/home/piotr/amber/bin/amber-osd" "vol-up"; }
+    XF86PowerOff repeat=false { spawn "wlogout" "-b" "5"; }
 
     Mod+Q repeat=false { close-window; }
     Mod+O repeat=false { toggle-overview; }

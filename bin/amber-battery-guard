@@ -1,0 +1,33 @@
+#!/bin/sh
+# AMBER-OS: ochrona baterii (uruchamiana co minute przez amber-battery-guard.timer).
+#   <= 15%  powiadomienie BUSY (raz)
+#   <=  8%  powiadomienie krytyczne (raz)
+#   <=  4%  powiadomienie + uspienie (hibernacji nie ma: swap tylko na zram)
+# Stan w $XDG_RUNTIME_DIR, zeby nie powtarzac komunikatow; ladowanie go zeruje.
+# Test bez prawdziwej baterii: AMBER_BAT=/sciezka/do/katalogu AMBER_DRY=1 amber-battery-guard
+B="${AMBER_BAT:-/sys/class/power_supply/BAT0}"
+STATE="${XDG_RUNTIME_DIR:-/tmp}/amber-battery-guard"
+cap=$(cat "$B/capacity" 2>/dev/null) || exit 0
+st=$(cat "$B/status" 2>/dev/null)
+last=$(cat "$STATE" 2>/dev/null || echo 100)
+
+if [ "$st" != "Discharging" ]; then
+    [ "$last" != 100 ] && echo 100 > "$STATE"
+    exit 0
+fi
+
+note() { notify-send -a amber -u "$1" -h string:x-canonical-private-synchronous:battery "$2" "$3"; }
+
+if [ "$cap" -le 4 ]; then
+    note critical "BAT0 ${cap}% ERR" "Bateria wyczerpana: usypiam za 10 s. Podlacz zasilacz."
+    echo 4 > "$STATE"
+    [ -n "$AMBER_DRY" ] && { echo "DRY: systemctl suspend"; exit 0; }
+    sleep 10
+    [ "$(cat "$B/status")" = "Discharging" ] && systemctl suspend
+elif [ "$cap" -le 8 ] && [ "$last" -gt 8 ]; then
+    note critical "BAT0 ${cap}% ERR" "Bateria krytyczna. Uspienie przy 4%."
+    echo 8 > "$STATE"
+elif [ "$cap" -le 15 ] && [ "$last" -gt 15 ]; then
+    note normal "BAT0 ${cap}% BUSY" "Niski poziom baterii. Podlacz zasilacz."
+    echo 15 > "$STATE"
+fi

@@ -1,0 +1,46 @@
+#!/bin/sh
+# AMBER-OS: klawisze funkcyjne MacBooka + komunikat na ekranie (mako, pasek postepu).
+# Uzycie: amber-osd bright-up|bright-down|kbd-up|kbd-down|vol-up|vol-down|vol-mute|prev|play|next
+#   F1/F2 ekran, F5/F6 klawiatura, F7/F8/F9 odtwarzanie (MPRIS: playerctl), F10/F11/F12 dzwiek.
+KBD=smc::kbd_backlight
+
+osd() {  # osd <kanal> <procent> <tytul> <tresc>
+    notify-send -a amber -u low -t 1200 \
+        -h "string:x-canonical-private-synchronous:$1" -h "int:value:$2" "$3" "$4"
+}
+pct_of() { brightnessctl -m "$@" | cut -d, -f4 | tr -d '%'; }
+vol_pct() { wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{printf "%d", $2 * 100 + 0.5}'; }
+muted() { wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED; }
+
+case "$1" in
+    bright-up)   brightnessctl -q set 5%+ ;;
+    bright-down) brightnessctl -q --min-value=2% set 5%- ;;   # nigdy calkiem czarny ekran
+    kbd-up)      brightnessctl -q -d "$KBD" set 10%+ ;;
+    kbd-down)    brightnessctl -q -d "$KBD" set 10%- ;;
+    vol-up)      wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+ ;;
+    vol-down)    wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
+    vol-mute)    wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
+    prev)        playerctl previous 2>/dev/null ;;
+    play)        playerctl play-pause 2>/dev/null ;;
+    next)        playerctl next 2>/dev/null ;;
+    *) echo "uzycie: amber-osd bright-up|bright-down|kbd-up|kbd-down|vol-up|vol-down|vol-mute|prev|play|next"; exit 1 ;;
+esac
+
+case "$1" in
+    bright-*) p=$(pct_of); osd bright "$p" "LCD ${p}%" "jasnosc ekranu" ;;
+    kbd-*)    p=$(pct_of -d "$KBD"); osd kbd "$p" "KBD ${p}%" "podswietlenie klawiatury" ;;
+    vol-*)
+        p=$(vol_pct)
+        if muted; then osd vol 0 "VOL MUTE" "dzwiek wyciszony"
+        else osd vol "$p" "VOL ${p}%" "$(wpctl inspect @DEFAULT_AUDIO_SINK@ | awk -F'"' '/node.description/{print $2; exit}')"; fi ;;
+    prev|play|next)
+        if [ -z "$(playerctl -l 2>/dev/null)" ]; then
+            notify-send -a amber -u low -t 1500 -h string:x-canonical-private-synchronous:media \
+                "MEDIA --" "brak odtwarzacza MPRIS (mpv, termusic)"
+        else
+            sleep 0.3
+            st=$(playerctl status 2>/dev/null)
+            notify-send -a amber -u low -t 2000 -h string:x-canonical-private-synchronous:media \
+                "MEDIA ${st:-?}" "$(playerctl metadata --format '{{artist}} - {{title}}' 2>/dev/null)"
+        fi ;;
+esac

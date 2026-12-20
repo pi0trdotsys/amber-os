@@ -1,0 +1,63 @@
+# AMBER-OS: starship. Zrodlo: ~/amber/config/starship.toml (link ~/.config/starship.toml)
+# Prompt jak linia polecen terminala: [host] katalog  git  py  czas  >
+palette = "amber"
+add_newline = false
+format = """$username$hostname$directory$git_branch$git_status$python$cmd_duration$status
+$character"""
+
+[palettes.amber]
+amber = "#FFB000"
+light = "#FFD36A"
+dim = "#8A6A20"
+faint = "#4A3A12"
+ok = "#527B35"
+alarm = "#D64B32"
+
+[username]
+show_always = false
+style_user = "bold alarm"
+style_root = "bold alarm"
+format = "[$user]($style)@"
+
+[hostname]
+ssh_only = false
+style = "dim"
+format = "[$hostname]($style) "
+
+[directory]
+style = "bold light"
+truncation_length = 3
+truncate_to_repo = true
+read_only = " RO"
+read_only_style = "alarm"
+format = "[$path]($style)[$read_only]($read_only_style) "
+
+[git_branch]
+symbol = "git:"
+style = "amber"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "light"
+format = "([\\[$all_status$ahead_behind\\]]($style) )"
+
+[python]
+symbol = "py:"
+style = "dim"
+format = "[$symbol$version( $virtualenv)]($style) "
+
+[cmd_duration]
+min_time = 2000
+style = "dim"
+format = "[$duration]($style) "
+
+[status]
+disabled = false
+symbol = "ERR "
+style = "bold alarm"
+format = "[$symbol$status]($style) "
+
+[character]
+success_symbol = "[>](bold amber)"
+error_symbol = "[>](bold alarm)"
+vimcmd_symbol = "[<](bold light)"

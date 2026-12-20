@@ -1,0 +1,37 @@
+# AMBER-OS: swaylock. Zrodlo: ~/amber/config/swaylock/config
+# Tlo: tapeta-terminal SKALA. Pierscien: bursztyn; weryfikacja: swiatlo; blad: alarm.
+image=/home/piotr/amber/assets/wallpaper.png
+scaling=fill
+color=090B0A
+font=JetBrainsMono Nerd Font
+font-size=18
+indicator-radius=90
+indicator-thickness=6
+indicator-caps-lock
+show-failed-attempts
+ignore-empty-password
+
+inside-color=090B0AE6
+inside-clear-color=090B0AE6
+inside-ver-color=171A15E6
+inside-wrong-color=1E100CE6
+inside-caps-lock-color=090B0AE6
+ring-color=4A3A12
+ring-clear-color=8A6A20
+ring-ver-color=FFD36A
+ring-wrong-color=D64B32
+ring-caps-lock-color=FFB000
+key-hl-color=FFB000
+bs-hl-color=D64B32
+caps-lock-key-hl-color=FFD36A
+caps-lock-bs-hl-color=D64B32
+line-uses-inside
+separator-color=00000000
+text-color=FFB000
+text-clear-color=8A6A20
+text-ver-color=FFD36A
+text-wrong-color=D64B32
+text-caps-lock-color=FFB000
+layout-bg-color=171A15
+layout-border-color=4A3A12
+layout-text-color=FFB000

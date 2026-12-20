@@ -1,6 +1,6 @@
 {
     "label" : "lock",
-    "action" : "swaylock -f -c 090B0A",
+    "action" : "swaylock -f",
     "text" : "Blokada",
     "keybind" : "l"
 }

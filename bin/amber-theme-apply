@@ -1,0 +1,25 @@
+#!/bin/sh
+# AMBER-OS: ustawienia wygladu po stronie uzytkownika (bez sudo, mozna powtarzac).
+# gsettings czyta portal (xdg-desktop-portal-gnome), wiec aplikacje GTK4/libadwaita dostaja ciemny tryb i font.
+set -e
+gs() { gsettings set org.gnome.desktop.interface "$1" "$2"; }
+gs color-scheme 'prefer-dark'
+gs gtk-theme 'adw-gtk3-dark'
+gs icon-theme 'Papirus-Dark'
+gs cursor-theme 'Bibata-Modern-Amber'
+gs cursor-size 24
+gs font-name 'JetBrainsMono Nerd Font 10'
+gs monospace-font-name 'JetBrainsMono Nerd Font 10'
+gs accent-color 'yellow'
+
+# btop zapisuje caly btop.conf przy wyjsciu, wiec nie linkujemy go z repo: tylko ustawiamy motyw.
+conf="$HOME/.config/btop/btop.conf"
+mkdir -p "$(dirname "$conf")"
+if [ -f "$conf" ]; then
+    sed -i -E 's/^color_theme = .*/color_theme = "amber"/; s/^theme_background = .*/theme_background = False/' "$conf"
+else
+    printf 'color_theme = "amber"\ntheme_background = False\n' > "$conf"
+fi
+
+command -v makoctl >/dev/null && makoctl reload 2>/dev/null || true
+echo "AMBER: motyw zastosowany (gsettings, btop, mako)"

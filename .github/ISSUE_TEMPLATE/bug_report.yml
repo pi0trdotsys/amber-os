@@ -1,0 +1,31 @@
+name: Bug report
+description: Something does not work as expected
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+  - type: input
+    attributes:
+      label: Version or commit
+      description: Commit hash
+      placeholder: "e.g. 6f15816"
+  - type: input
+    attributes:
+      label: Hardware and versions
+      description: Laptop model, niri and Waybar version
+      placeholder: "e.g. MacBookAir6,1, niri 26.04, Waybar 0.16"
+  - type: textarea
+    attributes:
+      label: Logs or screenshots
+      description: Optional. `journalctl --user -b`, `niri validate` output, or an image.

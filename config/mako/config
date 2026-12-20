@@ -1,0 +1,28 @@
+# AMBER-OS: mako. Zrodlo: ~/amber/config/mako/config  (przeladowanie: makoctl reload)
+# Krotkie komunikaty diagnostyczne: tytul pogrubiony, tresc pod spodem.
+font=JetBrainsMono Nerd Font 10
+background-color=#171A15F2
+text-color=#FFB000
+border-color=#FFB000
+border-size=1
+border-radius=0
+progress-color=over #4A3A12
+padding=8,12
+margin=10
+width=340
+max-icon-size=32
+icon-path=/usr/share/icons/Papirus-Dark
+default-timeout=6000
+anchor=top-right
+format=<b>%s</b>\n%b
+
+[urgency=low]
+border-color=#4A3A12
+text-color=#8A6A20
+default-timeout=4000
+
+[urgency=critical]
+border-color=#D64B32
+text-color=#FFD36A
+background-color=#1E100CF2
+default-timeout=0

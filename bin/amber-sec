@@ -1,0 +1,12 @@
+#!/bin/sh
+# AMBER-OS: modul Waybara "FW/VPN".
+#   FW: zapora nftables zaladowana? (bez roota: modul nft_reject_inet uzywany przez reguly /etc/nftables.conf)
+#   VPN: aktywne polaczenie NetworkManagera typu vpn/wireguard.
+fw_users=$(awk '$1=="nft_reject_inet"{print $3}' /proc/modules)
+if [ "${fw_users:-0}" -ge 1 ]; then fw='#527B35'; fwt='zapora: aktywna'; cls=ok
+else fw='#D64B32'; fwt='zapora: NIEAKTYWNA'; cls=alarm; fi
+vpn_name=$(nmcli -t -f NAME,TYPE con show --active 2>/dev/null | awk -F: '$2 ~ /vpn|wireguard/ {print $1; exit}')
+if [ -n "$vpn_name" ]; then vpn='#527B35'; vpnt="VPN: $vpn_name"; else vpn='#3A2E10'; vpnt='VPN: brak'; fi
+lbl() { printf "<span size='small' color='#8A6A20'>%s</span>" "$1"; }
+printf '{"text":"<span color=\\"%s\\">●</span> %s <span color=\\"%s\\">●</span> %s","class":"%s","tooltip":"%s\\n%s\\nLPM: reguly zapory | PPM: polaczenia VPN"}\n' \
+    "$fw" "$(lbl FW)" "$vpn" "$(lbl VPN)" "$cls" "$fwt" "$vpnt"

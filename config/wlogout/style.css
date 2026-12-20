@@ -1,4 +1,4 @@
-/* AMBER-OS: wlogout. Ikony z pakietu wlogout (/usr/share/wlogout/icons). */
+/* AMBER-OS: wlogout. Ikony: ksztalty z pakietu wlogout przekolorowane na bursztyn (config/wlogout/icons). */
 
 * {
     background-image: none;
@@ -30,8 +30,8 @@ button:focus, button:active, button:hover {
 
 #shutdown:hover { border-color: #D64B32; }
 
-#lock     { background-image: image(url("/usr/share/wlogout/icons/lock.png")); }
-#logout   { background-image: image(url("/usr/share/wlogout/icons/logout.png")); }
-#suspend  { background-image: image(url("/usr/share/wlogout/icons/suspend.png")); }
-#reboot   { background-image: image(url("/usr/share/wlogout/icons/reboot.png")); }
-#shutdown { background-image: image(url("/usr/share/wlogout/icons/shutdown.png")); }
+#lock     { background-image: image(url("/home/piotr/.config/wlogout/icons/lock.png")); }
+#logout   { background-image: image(url("/home/piotr/.config/wlogout/icons/logout.png")); }
+#suspend  { background-image: image(url("/home/piotr/.config/wlogout/icons/suspend.png")); }
+#reboot   { background-image: image(url("/home/piotr/.config/wlogout/icons/reboot.png")); }
+#shutdown { background-image: image(url("/home/piotr/.config/wlogout/icons/shutdown.png")); }

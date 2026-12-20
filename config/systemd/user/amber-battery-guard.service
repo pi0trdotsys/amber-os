@@ -1,0 +1,6 @@
+[Unit]
+Description=AMBER-OS: ochrona baterii (powiadomienia, uspienie przy 4%)
+
+[Service]
+Type=oneshot
+ExecStart=%h/amber/bin/amber-battery-guard

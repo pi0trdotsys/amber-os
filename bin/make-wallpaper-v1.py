@@ -2,18 +2,20 @@
 """AMBER-OS: generator tapety (1366x768, CRT-owy panel operatorski).
 Uzycie: python make-wallpaper.py [wyjscie.png] [szerokosc] [wysokosc]
 Wymaga: python-pillow (sudo pacman -S python-pillow)"""
+
 import os
 import sys
+
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "wallpaper.png"
 W = int(sys.argv[2]) if len(sys.argv) > 2 else 1366
 H = int(sys.argv[3]) if len(sys.argv) > 3 else 768
 
-BG = (9, 11, 10)          # #090B0A
-AMBER = (255, 176, 0)     # #FFB000
-OK = (82, 123, 53)        # #527B35
-ALARM = (214, 75, 50)     # #D64B32
+BG = (9, 11, 10)  # #090B0A
+AMBER = (255, 176, 0)  # #FFB000
+OK = (82, 123, 53)  # #527B35
+ALARM = (214, 75, 50)  # #D64B32
 
 
 def mix(c, a, base=BG):
@@ -61,7 +63,7 @@ d = ImageDraw.Draw(img)
 
 m, L = 28, 46
 col = mix(AMBER, 0.55)
-for (cx, cy, sx, sy) in ((m, m, 1, 1), (W - m, m, -1, 1), (m, H - m, 1, -1), (W - m, H - m, -1, -1)):
+for cx, cy, sx, sy in ((m, m, 1, 1), (W - m, m, -1, 1), (m, H - m, 1, -1), (W - m, H - m, -1, -1)):
     d.line([(cx, cy), (cx + sx * L, cy)], fill=col, width=2)
     d.line([(cx, cy), (cx, cy + sy * L)], fill=col, width=2)
 

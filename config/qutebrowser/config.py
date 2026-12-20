@@ -4,10 +4,10 @@
 config.load_autoconfig(False)
 
 # --- prywatnosc i spotkania -------------------------------------------------------------
-c.content.blocking.method = "both"            # adblock (python-adblock) + listy hostow
-c.content.desktop_capture = "ask"             # udostepnianie ekranu (portal ScreenCast)
-c.content.media.audio_capture = "ask"         # mikrofon
-c.content.media.video_capture = "ask"         # kamera
+c.content.blocking.method = "both"  # adblock (python-adblock) + listy hostow
+c.content.desktop_capture = "ask"  # udostepnianie ekranu (portal ScreenCast)
+c.content.media.audio_capture = "ask"  # mikrofon
+c.content.media.video_capture = "ask"  # kamera
 c.content.media.audio_video_capture = "ask"
 c.content.notifications.enabled = "ask"
 c.qt.args = ["enable-features=WebRTCPipeWireCapturer"]

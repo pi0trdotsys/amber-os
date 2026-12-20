@@ -1,0 +1,76 @@
+# Kontrola przy każdej zmianie (serwer GitHuba, bez MacBooka): skrypty powłoki (shellcheck), Python (ruff)
+# oraz konfiguracje sprawdzane prawdziwymi programami z Arch Linuksa (niri, foot, fuzzel) i parserami
+# (JSONC Waybara, TOML, YAML, INI). Sprzętu (jasność, klawisze, kamera, uśpienie) CI nie sprawdzi: to test ręczny.
+name: Kontrola
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  skrypty:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: shellcheck (wszystkie pliki z shebangiem sh/bash)
+        run: |
+          git ls-files | while IFS= read -r f; do
+            IFS= read -r first < "$f" || true
+            if [[ $first =~ ^\#\!.*(/|env\ )(ba)?sh([[:space:]]|$) ]]; then printf '%s\n' "$f"; fi
+          done > "$RUNNER_TEMP/shells.txt"
+          cat "$RUNNER_TEMP/shells.txt"
+          xargs shellcheck < "$RUNNER_TEMP/shells.txt"
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: ruff check
+        run: ruff check .
+      - name: ruff format
+        run: ruff format --check .
+
+  konfiguracje:
+    runs-on: ubuntu-latest
+    # Obraz przypięty do skrótu (Dependabot nie aktualizuje obrazów w workflowach; odświeżaj ręcznie).
+    container: archlinux:base@sha256:41533ff3bb032b592d715e3b9cb77853bb2135778af096eb618cec6e80eac08c
+    steps:
+      - name: Pakiety
+        run: pacman -Syu --noconfirm --needed git niri foot fuzzel python python-yaml
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: niri
+        run: niri validate -c config/niri/config.kdl
+      - name: foot
+        run: foot -c config/foot/foot.ini --check-config
+      - name: fuzzel
+        run: fuzzel --config config/fuzzel/fuzzel.ini --check-config
+      - name: Waybar, starship, lazygit, GTK, Qt
+        shell: python
+        run: |
+          import configparser, json, tomllib, yaml
+          src = open("config/waybar/config.jsonc", encoding="utf-8").read()
+          json.loads("\n".join(l for l in src.splitlines() if not l.lstrip().startswith("//")))
+          tomllib.load(open("config/starship.toml", "rb"))
+          yaml.safe_load(open("config/lazygit/config.yml", encoding="utf-8"))
+          for f in ["config/gtk-3.0/settings.ini", "config/gtk-4.0/settings.ini",
+                    "config/qt5ct/qt5ct.conf", "config/qt6ct/qt6ct.conf"]:
+              cp = configparser.ConfigParser(interpolation=None)
+              assert cp.read(f, encoding="utf-8"), f
+          print("ok")

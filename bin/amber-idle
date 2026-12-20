@@ -1,13 +1,16 @@
 #!/bin/sh
 # AMBER-OS: bezczynnosc (uruchamiane przez Niri).
 #   5 min  -> blokada ekranu
-#   6 min  -> wygaszenie ekranu (ruch myszy / klawisz budzi)
+#   6 min  -> wygaszenie ekranu i podswietlenia klawiatury (ruch myszy / klawisz budzi i przywraca)
 #  15 min  -> uspienie, ale TYLKO na baterii: na zasilaczu laptop zostaje dostepny po SSH
 # Przed kazdym uspieniem (tez zamkniecie klapy) ekran jest blokowany.
 # Odtwarzanie wideo i spotkania w przegladarce blokuja bezczynnosc (idle-inhibit).
-LOCK='swaylock -f -c 090B0A'
+LOCK='swaylock -f'  # wyglad: config/swaylock/config
+# Polecenia w apostrofach celowo: rozwija je swayidle w chwili wykonania, nie ten skrypt.
+# shellcheck disable=SC2016
 exec swayidle -w \
     timeout 300 "$LOCK" \
-    timeout 360 'niri msg action power-off-monitors' \
+    timeout 360 'brightnessctl -q -s -d smc::kbd_backlight set 0; niri msg action power-off-monitors' \
+        resume 'brightnessctl -q -r -d smc::kbd_backlight' \
     timeout 900 '[ "$(cat /sys/class/power_supply/ADP1/online)" = 0 ] && systemctl suspend' \
     before-sleep "$LOCK"

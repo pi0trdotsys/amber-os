@@ -63,15 +63,15 @@ step "2/3 Kamera FaceTime HD (AUR): firmware, sterownik, modul"
 build_aur facetimehd-firmware
 build_aur facetimehd-dkms
 
-if lsmod | grep -q '^facetimehd'; then
+if grep -q '^facetimehd ' /proc/modules; then
     ok "modul facetimehd juz zaladowany"
 else
     sudo modprobe facetimehd
     ok "modul facetimehd zaladowany"
 fi
 sleep 2
-if ls /dev/video* &>/dev/null; then
-    ok "kamera: $(ls /dev/video* | tr '\n' ' ')"
+if compgen -G '/dev/video*' >/dev/null; then
+    ok "kamera: $(printf '%s ' /dev/video*)"
 else
     warn "brak /dev/video*; sprawdz: journalctl -k -b | grep -i facetime"
 fi

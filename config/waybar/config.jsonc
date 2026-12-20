@@ -12,9 +12,10 @@
     "spacing": 0,
 
     "modules-left":   ["custom/menu", "niri/workspaces", "niri/window"],
-    "modules-center": ["clock"],
-    "modules-right":  ["tray", "network", "bluetooth", "pulseaudio", "backlight", "battery",
-                       "cpu", "memory", "temperature", "custom/power"],
+    "modules-center": [],
+    "modules-right":  ["privacy", "custom/updates", "custom/sec", "tray",
+                       "network", "bluetooth", "pulseaudio", "backlight", "battery",
+                       "cpu", "memory", "temperature", "clock", "custom/power"],
 
     "custom/menu": {
         "format": "󰀻 APPS",
@@ -27,7 +28,35 @@
     },
 
     "niri/window": {
-        "max-length": 24
+        "max-length": 20
+    },
+
+    // Wskaznik prywatnosci: pojawia sie tylko, gdy cos nagrywa mikrofon albo udostepnia ekran.
+    "privacy": {
+        "icon-spacing": 4,
+        "icon-size": 14,
+        "transition-duration": 200,
+        "modules": [
+            { "type": "screenshare", "tooltip": true, "tooltip-icon-size": 20 },
+            { "type": "audio-in", "tooltip": true, "tooltip-icon-size": 20 }
+        ]
+    },
+
+    "custom/updates": {
+        "exec": "$HOME/amber/bin/amber-updates",
+        "return-type": "json",
+        "interval": 3600,
+        "signal": 8,
+        "on-click": "foot -e sh -c 'sudo pacman -Syu; pkill -RTMIN+8 waybar; printf \"\\nEnter zamyka okno\"; read x'",
+        "on-click-right": "pkill -RTMIN+8 waybar"
+    },
+
+    "custom/sec": {
+        "exec": "$HOME/amber/bin/amber-sec",
+        "return-type": "json",
+        "interval": 30,
+        "on-click": "foot -e sh -c 'sudo nft list ruleset | less'",
+        "on-click-right": "nm-connection-editor"
     },
 
     "clock": {
@@ -75,7 +104,7 @@
         "format": "<span size='small' color='#8A6A20'>LCD</span> <span font_family='DSEG7 Classic' weight='bold' color='#FFD36A'>{percent:!>3}</span><span size='small'>%</span>",
         "tooltip-format": "Jasnosc {percent}%\nKolko: regulacja | LPM: ustawienia ekranu",
         "on-scroll-up": "brightnessctl set 5%+",
-        "on-scroll-down": "brightnessctl set 5%-",
+        "on-scroll-down": "brightnessctl --min-value=2% set 5%-",
         "on-click": "wdisplays"
     },
 

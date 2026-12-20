@@ -1,0 +1,17 @@
+# AMBER-OS: lazygit. Zrodlo: ~/amber/config/lazygit/config.yml
+gui:
+  nerdFontsVersion: "3"
+  border: single
+  theme:
+    activeBorderColor: ["#FFB000", bold]
+    inactiveBorderColor: ["#4A3A12"]
+    searchingActiveBorderColor: ["#FFD36A", bold]
+    optionsTextColor: ["#8A6A20"]
+    selectedLineBgColor: ["#2A2418"]
+    inactiveViewSelectedLineBgColor: ["#171A15"]
+    cherryPickedCommitFgColor: ["#090B0A"]
+    cherryPickedCommitBgColor: ["#FFD36A"]
+    markedBaseCommitFgColor: ["#090B0A"]
+    markedBaseCommitBgColor: ["#FFB000"]
+    unstagedChangesColor: ["#D64B32"]
+    defaultFgColor: ["#FFB000"]

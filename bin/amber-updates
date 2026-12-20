@@ -1,0 +1,21 @@
+#!/bin/sh
+# AMBER-OS: modul Waybara "UPD": liczba aktualizacji (checkupdates: bezpiecznie, w osobnej bazie).
+# LED: zielona 0, bursztynowa 1-49, czerwona >= 50 albo blad sprawdzania. Wyjscie: JSON dla Waybara.
+led() { printf "<span color='%s'>●</span>" "$1"; }
+lbl="<span size='small' color='#8A6A20'>UPD</span>"
+val() { printf "<span font_family='DSEG7 Classic' weight='bold' color='%s'>%s</span>" "$2" "$1"; }
+
+list=$(checkupdates 2>/dev/null); rc=$?
+if [ $rc -ne 0 ] && [ $rc -ne 2 ]; then
+    printf '{"text":"%s %s %s","class":"alarm","tooltip":"checkupdates: blad (kod %s), brak sieci?"}\n' \
+        "$(led '#D64B32')" "$lbl" "$(val '--' '#D64B32')" "$rc"
+    exit 0
+fi
+n=$(printf '%s' "$list" | grep -c .)
+if [ "$n" -eq 0 ]; then c='#527B35'; cls=ok
+elif [ "$n" -lt 50 ]; then c='#FFB000'; cls=busy
+else c='#D64B32'; cls=alarm; fi
+tip=$(printf '%s' "$list" | head -25 | sed 's/"/\\"/g' | awk 'BEGIN{ORS="\\n"} {print}')
+[ "$n" -gt 25 ] && tip="${tip}... i $((n - 25)) wiecej\\n"
+printf '{"text":"%s %s %s","class":"%s","tooltip":"%sLPM: pacman -Syu"}\n' \
+    "$(led "$c")" "$lbl" "$(val "$(printf '%3s' "$n" | tr ' ' '!')" '#FFD36A')" "$cls" "${tip:-System aktualny\\n}"

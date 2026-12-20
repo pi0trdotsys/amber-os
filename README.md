@@ -1,108 +1,179 @@
-# AMBER-OS
+<p align="center">
+  <img src="docs/banner.svg" alt="AMBER-OS" width="100%">
+</p>
 
-Lekkie, klikalne laboratorium terminalowe na MacBooku Air 11" (MacBookAir6,1, Early 2014, 4 GB RAM)
-z Arch Linuxem i Niri. Wyglad: bursztynowy panel retro-urzadzenia przemyslowego z lat 80.
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-MacBook_Air_11″_2014-FFB000?style=flat-square&labelColor=111111" alt="platform">
+  <img src="https://img.shields.io/badge/Arch_Linux-rolling-FFD36A?style=flat-square&labelColor=111111&logo=archlinux&logoColor=FFD36A" alt="Arch Linux">
+  <img src="https://img.shields.io/badge/niri-26.04-FFB000?style=flat-square&labelColor=111111" alt="niri">
+  <img src="https://img.shields.io/badge/desktop_RAM-~490_MiB-527B35?style=flat-square&labelColor=111111" alt="RAM">
+  <img src="https://img.shields.io/badge/license-MIT-A1A1A1?style=flat-square&labelColor=111111" alt="license">
+</p>
 
-## Stan
+<p align="center">
+  <code>ARCH LINUX + NIRI ──────▸ 1984 CONTROL PANEL</code><br>
+  <sub>A light, clickable desktop for a 2014 MacBook Air 11″ (4 GB RAM), dressed as the amber terminal of an industrial control room. Own configs, no ready-made dotfiles.</sub>
+</p>
 
-| Etap | Co | Stan |
-|---|---|---|
-| 1 | Arch Linux (UEFI, systemd-boot, ext4, zram) | gotowe |
-| 2 | Wi-Fi Broadcom BCM4360 (`broadcom-wl-dkms`) | gotowe |
-| 3 | Niri + foot + mako + zsh/starship, klikalny Waybar, aplety, wlogout | gotowe |
-| 4 | Testy sprzetu | jasnosc OK; uspienie/wybudzanie, gesty: do zrobienia |
-| 5 | Motyw AMBER: DSEG7, tapeta-terminal, neovim | czesciowo (paleta foot, starship: do zrobienia) |
-| 6 | Waybar jako panel: zegar 7-seg, diody LED, CPU/RAM/temp/siec | gotowe |
-| 7 | Narzedzia labu: ansible, narzedzia sieciowe, monitoring | czesciowo (tmux, neovim, btop) |
+<p align="center"><sub><a href="README.pl.md">Polski</a> &nbsp;·&nbsp; English</sub></p>
 
-Zuzycie RAM (2026-12-20, Niri + Waybar + aplety + 1 okno foot, bez przegladarki): ok. 460 MiB.
+<br>
 
-## Paleta
+## `01` &nbsp;What it is
 
-| Rola | Kolor |
+A terminal lab for SSH, Git, Python, Ansible and server administration that is also a full everyday computer:
+browser, camera, microphone, screen sharing for meetings, a document reader and a database tool.
+Heavy work (Docker, containers) runs on other machines, not here.
+
+```
+look      amber monochrome, LED status dots, seven-segment readouts, thin amber window borders
+budget    whole desktop without a browser: 500-900 MB RAM, measured ~490 MiB
+rule      reliability before effects; no daemon without a reason; CRT only on the wallpaper
+```
+
+## `02` &nbsp;Look
+
+<p align="center">
+  <img src="docs/screenshot-desktop.png" alt="Desktop: SKALA wallpaper, Waybar panel, mako notifications" width="100%">
+</p>
+<p align="center"><sub>desktop: SKALA terminal wallpaper with CRT, Waybar as an instrument panel, mako notifications (OK · OSD · critical)</sub></p>
+
+<p align="center">
+  <img src="docs/screenshot-terminals.png" alt="foot with fastfetch and btop" width="49%">
+  <img src="docs/screenshot-power-menu.png" alt="wlogout power menu" width="49%">
+</p>
+<p align="center"><sub>foot + starship + fastfetch, btop with the amber theme &nbsp;·&nbsp; power menu (wlogout)</sub></p>
+
+<p align="center">
+  <img src="docs/waybar-left.png" alt="Waybar, left half" width="100%"><br>
+  <img src="docs/waybar-right.png" alt="Waybar, right half" width="100%">
+</p>
+<p align="center"><sub>Waybar at 2×: every channel is <code>[LED] LABEL value</code>, values in the DSEG7 seven-segment font</sub></p>
+
+## `03` &nbsp;Hardware
+
+| | |
 |---|---|
-| obudowa | `#090B0A` |
+| Model | MacBook Air 11″ Early 2014 (`MacBookAir6,1`) |
+| CPU / GPU | Intel Core i5-4260U (Haswell) / Intel HD 5000 |
+| RAM | 4 GB, swap on zram |
+| Wi-Fi | Broadcom BCM4360 (`broadcom-wl-dkms`) |
+| Camera | FaceTime HD (`facetimehd-dkms` from the AUR) |
+| System | Arch Linux, UEFI, systemd-boot, ext4, NetworkManager |
+
+> [!IMPORTANT]
+> Screen brightness needs the kernel parameter `acpi_backlight=native` (in `/boot/loader/entries/arch.conf`).
+> Without it i915 skips `intel_backlight` and `acpi_video0` does not drive the panel.
+
+## `04` &nbsp;Install
+
+```bash
+git clone https://github.com/pi0trdotsys/amber-os.git ~/amber
+cd ~/amber
+./install-apps.sh    # applications, screen-sharing portal, FaceTime HD camera (AUR)
+./install-base.sh    # fonts, archives, document reader, pass + keyring, firewall, SSH, maintenance, ansible
+./install-theme.sh   # GTK/Qt theme, Papirus icons with amber folders, Bibata Amber cursor
+./install-keys.sh    # mpv-mpris, power key -> power menu
+niri-session         # from tty1
+```
+
+Each script says what it will change and asks before it starts, then writes a log to `~/.cache`.
+`link.sh` links the configs into `~/.config`; an existing file is moved to `*.bak-DATE`, never deleted.
+
+> [!NOTE]
+> A few configs contain the absolute path `/home/piotr` (Niri autostart and binds, swaylock, wlogout, qt5ct/qt6ct),
+> because those programs do not expand `~`. Replace it when you use another user name.
+
+## `05` &nbsp;Desktop
+
+**Waybar as an instrument panel.** LED: green = OK, amber = BUSY, red = ERROR, dark = off.
+Thresholds are done with Waybar `states`, so there are no extra scripts or daemons for them.
+
+| Channel | Shows | Click |
+|---|---|---|
+| `APPS` | application menu | nwg-drawer |
+| privacy | red plate while the mic records or the screen is shared | |
+| `UPD` | pending updates (`checkupdates`, hourly): 0 green, 1-49 amber, 50+ red | left: `pacman -Syu`, right: check now |
+| `FW` `VPN` | nftables rules loaded · active NetworkManager VPN | left: ruleset, right: VPN connections |
+| `NET` | Wi-Fi signal | left: `nmtui`, right: connection editor |
+| `VOL` `LCD` | volume · screen brightness | pavucontrol · wdisplays, scroll changes the value |
+| `CHG` | battery, warning 25%, critical 10% | left: battery report, right: btop |
+| `CPU` `RAM` `TMP` | load 60/90%, memory 70/90%, coretemp 85 °C | |
+| clock · ⏻ | DSEG7 clock · power menu | wlogout |
+
+**Function keys** (`bin/amber-osd`, a short OSD bar in mako; with `Fn` they are plain F1-F12):
+
+| Key | Action |
+|---|---|
+| F1 / F2 | screen brightness ±5%, never below 2% |
+| F3 / F4 | Niri overview · application menu |
+| F5 / F6 | keyboard backlight ±10% |
+| F7 / F8 / F9 | previous / play-pause / next (MPRIS: mpv, termusic) |
+| F10 / F11 / F12 | mute / volume down / up |
+| power key | power menu; hold for a hard power-off |
+
+**Idle and battery.** `bin/amber-idle` (swayidle): lock after 5 min, screen and keyboard light off after 6 min,
+suspend after 15 min on battery only (on AC the laptop stays reachable over SSH).
+`amber-battery-guard.timer` checks the battery once a minute: notice at 15%, critical at 8%, suspend at 4%.
+
+## `06` &nbsp;Theme
+
+| Role | Colour |
+|---|---|
+| case | `#090B0A` |
 | panel | `#171A15` |
-| bursztyn | `#FFB000` |
-| swiatlo | `#FFD36A` |
-| dioda OK | `#527B35` |
+| amber | `#FFB000` |
+| light | `#FFD36A` |
+| LED OK | `#527B35` |
 | alarm | `#D64B32` |
 
-## Widgety przemyslowe (plan, etapy 5-6)
+One palette everywhere: Niri borders, Waybar, foot (16 colours), starship, tmux, btop, lazygit, neovim, fuzzel, mako,
+swaylock, wlogout, nwg-drawer, GTK 3/4 (adw-gtk3 + named colours), Qt 5/6 (qt5ct/qt6ct, Fusion), zathura, qutebrowser.
+Papirus-Dark icons with yellow folders, Bibata Modern Amber cursor, JetBrains Mono Nerd Font, DSEG7 for numbers.
 
-Waybar 7-seg i tapeta-terminal: gotowe (2026-12-20).
+**Wallpaper** (`assets/wallpaper.png`, generated by [`bin/make-wallpaper.py`](bin/make-wallpaper.py), Pillow):
+a monochrome amber SKALA terminal from a 1984 reactor control room - channel power map, unit parameters, trend,
+alarm panel, event log. The CRT is physical: barrel distortion, scanlines, phosphor bloom, grain, burn-in of an
+earlier screen, a 50 Hz hum band and a rounded tube mask. Static, so it costs no RAM or CPU.
 
-**Waybar jako panel urzadzenia** (`config/waybar/`)
-Konfiguracja napisana (2026-12-20), wymaga fontu `ttf-dseg` z AUR.
-- zegar w foncie DSEG7 Classic (siedmiosegmentowy) w "wpuszczonym okienku" panelu,
-- kanaly `[LED] ETYKIETA wartosc`: NET, VOL, LCD, BAT, CPU, RAM, TMP; wartosci na 7-seg,
-  ze stala szerokoscia (pusta cyfra DSEG `!`), wiec pasek nie "skacze",
-- diody LED: zielona = OK, bursztynowa = BUSY, czerwona = ERROR, ciemna = wylaczone;
-  progi przez `states` / `format-<stan>` Waybara (CPU 60/90%, RAM 70/90%, BAT 25/10%, TMP 85°C),
-  bez skryptow i dodatkowych demonow,
-- "zgaszone" segmenty `88:88` pod cyframi: nie da sie w jednym polu tekstowym Waybara (wymaga nakladania warstw), pominiete.
-
-**Ekran glowny / tapeta** (`assets/wallpaper.png`, generator `bin/make-wallpaper.py`, python-pillow)
-- monochromatyczny bursztynowy terminal SKALA z BSCHU-4 (1984): ekran tekstowy na siatce znakow,
-  czcionka bez antyaliasingu, etykiety po rosyjsku,
-- kartogram mocy kanalow RBMK (cyfry 0-9, `+` prety SUZ, inwersja = odchylenie), tabela parametrow bloku,
-  trend mocy, tablica sygnalizacji (AZ-5 zgaszone), dziennik zdarzen, linia polecen z kursorem,
-- CRT fizycznie: beczka (mesh transform), linie skanowania, plamka i poswiata luminoforu, ziarno,
-  wypalony slad poprzedniego ekranu, pasek przydzwieku 50 Hz, zaokraglona maska kineskopu,
-- statyczna: nie kosztuje RAM ani CPU. Poprzednia wersja: `*-v1`.
-
-**Powiadomienia** (mako): krotkie komunikaty diagnostyczne w stylu `BAT0 51% Charging | zdrowie 85%`.
-
-## Uklad repo
+## `07` &nbsp;Software
 
 ```
-config/niri/config.kdl     Niri: uklad pl, touchpad, ramki, autostart, skroty
-config/foot/foot.ini       terminal
-config/waybar/             pasek: klikalne Wi-Fi, BT, dzwiek, jasnosc, bateria, menu, zasilanie
-config/wlogout/            menu zasilania
-zsh/zshrc                  powloka + starship
-config/nvim/init.lua       neovim bez wtyczek: paleta AMBER, LSP pylsp + ruff
-config/mpv/mpv.conf        hwdec=auto
-assets/wallpaper.png       tapeta (bin/make-wallpaper.py)
-bin/amber-battery          raport baterii -> mako
-link.sh                    linki z ~/.config i ~ do repo (istniejace pliki -> *.bak)
-CLAUDE.md                  kontekst i zasady pracy
+desktop   niri · waybar · fuzzel · mako · swaybg · swaylock · swayidle · nwg-drawer · wlogout · xwayland-satellite
+shell     foot · zsh + starship · tmux · neovim (LSP: pylsp, ruff) · btop · fastfetch · yazi · lazygit
+apps      qutebrowser · swayimg · mpv · termusic · zathura (PDF/EPUB/DjVu/CBZ) · zeal · glow · geany
+data      duckdb · pgcli · sqlitebrowser · pass · cliphist
+system    pipewire · NetworkManager · bluez + blueman · tlp · thermald · nftables · gnome-keyring · polkit-gnome
+sharing   xdg-desktop-portal-gnome (ScreenCast for Niri)
 ```
 
-## Instalacja w dwoch krokach
+## `08` &nbsp;For developers
 
-```bash
-./install-apps.sh   # aplikacje, portal udostepniania ekranu, kamera FaceTime HD (AUR)
-./install-base.sh   # fonty, archiwa, czytnik dokumentow, pass/keyring, zapora, SSH, konserwacja, ansible
+```
+amber/
+├─ config/          niri, waybar, foot, mako, fuzzel, gtk, qt, nvim, ... (linked into ~/.config by link.sh)
+├─ bin/             amber-osd, amber-idle, amber-battery-guard, Waybar modules, wallpaper generator
+├─ zsh/zshrc        shell
+├─ assets/          wallpaper
+├─ docs/            banner, screenshots
+├─ install-*.sh     installation in steps (sudo only where needed, each one asks first)
+└─ CLAUDE.md        project context and working rules
 ```
 
-## Odtworzenie (podstawy)
+CI (`.github/workflows/ci.yml`) runs `shellcheck` on every shell script, `ruff` on the Python files, and in an
+Arch Linux container checks the configs with the real programs: `niri validate`, `foot --check-config`,
+`fuzzel --check-config`, plus Waybar JSONC, TOML, YAML and INI parsing. Workflows are linted with actionlint and
+zizmor, CodeQL scans Python and Actions, Dependabot keeps the pinned Actions up to date.
 
-```bash
-sudo pacman -S --needed niri xwayland-satellite foot foot-terminfo mako libnotify fuzzel \
-  swaybg swaylock swayidle xdg-desktop-portal-gtk polkit-gnome pipewire pipewire-pulse wireplumber \
-  brightnessctl grim slurp wl-clipboard zsh zsh-completions zsh-autosuggestions zsh-syntax-highlighting \
-  starship ttf-jetbrains-mono-nerd thunar thunar-volman gvfs udisks2 pavucontrol bluez bluez-utils \
-  blueman network-manager-applet waybar nwg-drawer wdisplays nwg-look tlp thermald tmux neovim btop fastfetch
-sudo systemctl enable --now bluetooth.service tlp.service thermald.service
-# wlogout z AUR: git clone https://aur.archlinux.org/wlogout.git && cd wlogout && makepkg -sri
-chsh -s /usr/bin/zsh
-./link.sh
-niri-session      # z tty1
-```
+## `09` &nbsp;Status
 
-Specyfika tego MacBooka: jasnosc wymaga parametru jadra `acpi_backlight=native`
-(w `/boot/loader/entries/arch.conf`); bez niego i915 pomija `intel_backlight`,
-a `acpi_video0` nie steruje panelem.
-
-## Skroty (Mod = Cmd)
-
-| Skrot | Akcja |
+| Stage | State |
 |---|---|
-| `Mod+Enter` | terminal (foot) |
-| `Mod+D` | uruchamianie (fuzzel) |
-| `Mod+Q` | zamknij okno |
-| `Mod+Alt+L` | blokada |
-| `Mod+Shift+S` | zrzut ekranu do `~/zrzuty` |
-| `Mod+Shift+/` | lista wszystkich skrotow |
-| `Mod+Shift+E` | wyjscie z Niri |
+| Arch, Wi-Fi, Niri, Waybar panel, apps, firewall, SSH | done |
+| AMBER theme, battery guard, function keys, keyboard light | done |
+| Sleep / wake, touchpad gestures, meeting test (camera, mic, screen sharing) | to test |
+| Lab: Ansible inventory, backups (restic) | planned |
+
+## `10` &nbsp;License
+
+MIT, see [`LICENSE`](LICENSE).

@@ -9,6 +9,7 @@ zaokraglona ramka kineskopu.
 Uzycie: python bin/make-wallpaper.py [wyjscie.png]
 Wymaga: python-pillow, ttf-jetbrains-mono-nerd. Wynik jest deterministyczny (stale ziarno losowe).
 """
+
 import math
 import random
 import sys
@@ -42,8 +43,8 @@ def text(x, y, s, font=f13, v=TXT, anchor="la"):
 
 def inv(x, y, s, font=f13, v=INV, pad=3):
     """Tekst w inwersji (jasne tlo, ciemne znaki), jak atrybut REVERSE terminala."""
-    l, t, r, b = d.textbbox((x, y), s, font=font)
-    d.rectangle([l - pad, t - pad + 1, r + pad, b + pad - 1], fill=v)
+    x0, t, r, b = d.textbbox((x, y), s, font=font)
+    d.rectangle([x0 - pad, t - pad + 1, r + pad, b + pad - 1], fill=v)
     d.text((x, y), s, font=font, fill=0)
 
 
@@ -56,8 +57,13 @@ def hline(x0, x1, y, v=MID, dash=0):
 
 
 # Wypalenie: slad poprzedniego wyswietlanego ekranu (WYWOD 03), ledwo widoczny
-for i, s in enumerate(["ВЫВОД 03   ДАВЛЕНИЕ В ТК ПО НИТКАМ", "НИТКА  01 02 03 04 05 06 07 08 09 10 11 12",
-                       "КГС/СМ2 82.1 81.9 82.4 82.0 81.7 82.2 81.8 82.3"]):
+for i, s in enumerate(
+    [
+        "ВЫВОД 03   ДАВЛЕНИЕ В ТК ПО НИТКАМ",
+        "НИТКА  01 02 03 04 05 06 07 08 09 10 11 12",
+        "КГС/СМ2 82.1 81.9 82.4 82.0 81.7 82.2 81.8 82.3",
+    ]
+):
     text(690, 410 + i * 22, s, f15b, GHOST)
 
 # Naglowek
@@ -70,12 +76,12 @@ hline(X0, X1, 68, MID)
 
 # --- kartogram rdzenia ---------------------------------------------------------------
 R = 16
-CW, CH = 14.4, 13          # komorka: 2 znaki x 1 wiersz
-cx0, cy0 = 92, 100          # lewy gorny rog kartogramu
+CW, CH = 14.4, 13  # komorka: 2 znaki x 1 wiersz
+cx0, cy0 = 92, 100  # lewy gorny rog kartogramu
 ctr_x = cx0 + R * CW
 ctr_y = cy0 + R * CH
 
-for c in range(0, 2 * R + 1, 4):   # wspolrzedne kolumn (jak 20-48 na wydrukach)
+for c in range(0, 2 * R + 1, 4):  # wspolrzedne kolumn (jak 20-48 na wydrukach)
     text(cx0 + c * CW, cy0 - 16, f"{20 + c:02d}", f11, DIM)
 for r in range(0, 2 * R + 1, 4):
     text(cx0 - 26, cy0 + r * CH, f"{24 + r:02d}", f11, DIM)
@@ -99,7 +105,9 @@ for j in range(-R, R + 1):
             text(x, y, str(p), f12, 70 + p * 18)
 
 rad = (R + 1.1) * CW
-d.ellipse([ctr_x - rad + 4, ctr_y - (R + 1.2) * CH + 6, ctr_x + rad + 4, ctr_y + (R + 1.2) * CH + 6], outline=DIM)
+d.ellipse(
+    [ctr_x - rad + 4, ctr_y - (R + 1.2) * CH + 6, ctr_x + rad + 4, ctr_y + (R + 1.2) * CH + 6], outline=DIM
+)
 
 ly = cy0 + (2 * R + 1) * CH + 14
 text(cx0 - 26, ly, "0-9 ОТНОСИТ. МОЩНОСТЬ ТК    +  СТЕРЖНИ СУЗ", f12, MID)
@@ -157,7 +165,7 @@ def trace(base, amp, step_at, step_to, v, width, dash=False):
         pts.append((gx0 + n, gy0 + (gy1 - gy0) * (1 - val / 100)))
     if dash:
         for a in range(0, len(pts) - 1, 3):
-            d.line(pts[a:a + 2], fill=v, width=width)
+            d.line(pts[a : a + 2], fill=v, width=width)
     else:
         d.line(pts, fill=v, width=width)
 
@@ -169,8 +177,19 @@ trace(70, 0.4, 0.3, 70.5, MID, 1, dash=True)
 sy = 522
 text(PX, sy, "СИГНАЛИЗАЦИЯ", f13, HI)
 x = PX
-for name, lit in [("ГЦН-1", 1), ("ГЦН-2", 1), ("ГЦН-3", 1), ("ГЦН-4", 1), ("ПЭН-2", 1), ("ТГ-7", 1),
-                  ("ТГ-8", 1), ("ЛАР", 1), ("ЛАЗ", 0), ("АЗ-1", 0), ("АЗ-5", 0)]:
+for name, lit in [
+    ("ГЦН-1", 1),
+    ("ГЦН-2", 1),
+    ("ГЦН-3", 1),
+    ("ГЦН-4", 1),
+    ("ПЭН-2", 1),
+    ("ТГ-7", 1),
+    ("ТГ-8", 1),
+    ("ЛАР", 1),
+    ("ЛАЗ", 0),
+    ("АЗ-1", 0),
+    ("АЗ-5", 0),
+]:
     w = d.textlength(name, font=f12) + 14
     y = sy + 24
     d.rectangle([x, y, x + w, y + 20], outline=MID if lit else DIM)
@@ -200,7 +219,7 @@ text(X1, 700, "F1 ПОМОЩЬ  F7 КАРТОГРАММА  F9 ПЕЧАТЬ", f12
 
 # --- niedoskonalosci sygnalu ----------------------------------------------------------
 # Lekkie przesuniecie kilku pasow wierszy (niestabilna synchronizacja pozioma)
-for (y, h, dx) in [(381, 2, 2), (447, 2, -1), (668, 3, 1)]:
+for y, h, dx in [(381, 2, 2), (447, 2, -1), (668, 3, 1)]:
     band = scr.crop((0, y, W, y + h))
     scr.paste(0, (0, y, W, y + h))
     scr.paste(band, (dx, y))
@@ -209,15 +228,17 @@ for (y, h, dx) in [(381, 2, 2), (447, 2, -1), (668, 3, 1)]:
 scr = scr.filter(ImageFilter.GaussianBlur(0.55))
 
 # Poswiata (bloom): szeroka i waska
-bloom = ImageChops.add(scr.filter(ImageFilter.GaussianBlur(7)).point(lambda v: v * 0.55),
-                       scr.filter(ImageFilter.GaussianBlur(2)).point(lambda v: v * 0.30))
+bloom = ImageChops.add(
+    scr.filter(ImageFilter.GaussianBlur(7)).point(lambda v: v * 0.55),
+    scr.filter(ImageFilter.GaussianBlur(2)).point(lambda v: v * 0.30),
+)
 lum = ImageChops.add(scr, bloom)
 
 # Pasek przydzwieku sieci 50 Hz: szeroka, delikatnie jasniejsza fala
 hum = Image.new("L", (W, H), 0)
 hd = ImageDraw.Draw(hum)
 for y in range(H):
-    hd.line([(0, y), (W, y)], fill=int(7 * math.exp(-((y - 470) / 70) ** 2)))
+    hd.line([(0, y), (W, y)], fill=int(7 * math.exp(-(((y - 470) / 70) ** 2))))
 lum = ImageChops.add(lum, hum)
 
 # Swiecenie szkla (poziom czerni kineskopu) + ziarno

@@ -107,7 +107,7 @@ fi
 if [[ ! -f $HOME/.ssh/config ]]; then
     printf '# AMBER-OS: klient SSH\nHost *\n    AddKeysToAgent yes\n    ServerAliveInterval 30\n' > "$HOME/.ssh/config"
     chmod 600 "$HOME/.ssh/config"
-    ok "~/.ssh/config: AddKeysToAgent, ServerAliveInterval"
+    ok "$HOME/.ssh/config: AddKeysToAgent, ServerAliveInterval"
 fi
 systemctl --user enable --now ssh-agent.socket
 ok "agent SSH (ssh-agent.socket) dziala; zsh ustawia SSH_AUTH_SOCK"
@@ -176,7 +176,7 @@ step "7/7 Linki konfiguracji z ~/amber"
 "$HOME/amber/link.sh"
 update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
 ok "domyslne programy: $(xdg-mime query default application/pdf), $(xdg-mime query default image/png), $(xdg-mime query default video/mp4)"
-tldr --update >/dev/null 2>&1 && ok "tldr: sciagi pobrane" || warn "tldr --update nie wyszlo (brak sieci?)"
+if tldr --update >/dev/null 2>&1; then ok "tldr: sciagi pobrane"; else warn "tldr --update nie wyszlo (brak sieci?)"; fi
 
 cat <<EOF
 

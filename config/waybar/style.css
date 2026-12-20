@@ -25,15 +25,27 @@ tooltip label {
 }
 
 /* Kanaly panelu: kazdy modul oddzielony jak segment tabliczki */
-#custom-menu, #workspaces, #window, #clock, #tray,
+#custom-menu, #workspaces, #window, #clock, #tray, #privacy,
+#custom-updates, #custom-sec,
 #network, #bluetooth, #pulseaudio, #backlight, #battery,
 #cpu, #memory, #temperature, #custom-power {
-    padding: 0 8px;
+    padding: 0 6px;
 }
 
+#custom-updates, #custom-sec, #tray,
 #network, #bluetooth, #pulseaudio, #backlight, #battery,
 #cpu, #memory, #temperature, #custom-power {
     border-left: 1px solid #2A2418;
+}
+
+/* Prywatnosc: czerwona plytka ostrzegawcza, gdy nagrywa mikrofon lub udostepnia ekran */
+#privacy {
+    padding: 0;
+}
+#privacy-item {
+    padding: 0 6px;
+    color: #090B0A;
+    background-color: #D64B32;
 }
 
 /* Wyswietlacz zegara: wpuszczone okienko na panelu */
@@ -52,7 +64,7 @@ tooltip label {
     color: #D64B32;
 }
 
-#custom-menu:hover, #custom-power:hover,
+#custom-menu:hover, #custom-power:hover, #custom-updates:hover, #custom-sec:hover,
 #network:hover, #bluetooth:hover, #pulseaudio:hover, #backlight:hover,
 #battery:hover, #cpu:hover, #memory:hover, #temperature:hover, #clock:hover {
     background: #211F17;
