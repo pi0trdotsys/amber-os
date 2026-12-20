@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Termusic
+GenericName=Odtwarzacz muzyki
+Comment=AMBER-OS: termusic w foot (okladki przez sixel)
+Exec=foot --app-id=termusic -e termusic
+Icon=multimedia-audio-player
+Terminal=false
+Categories=AudioVideo;Audio;Player;

@@ -1,0 +1,78 @@
+/* AMBER-OS: Waybar jako panel urzadzenia przemyslowego.
+   Kolory wartosci i diod LED sa w markupie (config.jsonc), tu jest obudowa i podzial na kanaly. */
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 12px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+/* Obudowa: ciemna plyta z cienka bursztynowa krawedzia */
+window#waybar {
+    background: #090B0A;
+    color: #FFB000;
+    border-bottom: 1px solid #4A3A12;
+}
+
+tooltip {
+    background: #171A15;
+    border: 1px solid #FFB000;
+}
+tooltip label {
+    color: #FFD36A;
+}
+
+/* Kanaly panelu: kazdy modul oddzielony jak segment tabliczki */
+#custom-menu, #workspaces, #window, #clock, #tray,
+#network, #bluetooth, #pulseaudio, #backlight, #battery,
+#cpu, #memory, #temperature, #custom-power {
+    padding: 0 8px;
+}
+
+#network, #bluetooth, #pulseaudio, #backlight, #battery,
+#cpu, #memory, #temperature, #custom-power {
+    border-left: 1px solid #2A2418;
+}
+
+/* Wyswietlacz zegara: wpuszczone okienko na panelu */
+#clock {
+    background: #171A15;
+    border-left: 1px solid #2A2418;
+    border-right: 1px solid #2A2418;
+    padding: 0 14px;
+}
+
+/* Przyciski: wyrazne tlo, zeby bylo widac, ze sa klikalne */
+#custom-menu, #custom-power {
+    background: #171A15;
+}
+#custom-power {
+    color: #D64B32;
+}
+
+#custom-menu:hover, #custom-power:hover,
+#network:hover, #bluetooth:hover, #pulseaudio:hover, #backlight:hover,
+#battery:hover, #cpu:hover, #memory:hover, #temperature:hover, #clock:hover {
+    background: #211F17;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    color: #7A5A10;
+    background: transparent;
+    box-shadow: none;
+}
+#workspaces button.active {
+    color: #090B0A;
+    background: #FFB000;
+}
+#workspaces button:hover {
+    color: #FFD36A;
+    background: #171A15;
+}
+
+#window {
+    color: #8A6A20;
+}

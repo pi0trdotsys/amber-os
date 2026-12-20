@@ -1,0 +1,18 @@
+#!/bin/sh
+# AMBER-OS: krotki raport baterii jako powiadomienie (mako).
+B=/sys/class/power_supply/BAT0
+[ -d "$B" ] || { notify-send -u critical "BAT0" "ERR: brak baterii w sysfs"; exit 1; }
+
+cap=$(cat "$B/capacity")
+st=$(cat "$B/status")
+cyc=$(cat "$B/cycle_count" 2>/dev/null || echo "?")
+full=$(cat "$B/charge_full")
+design=$(cat "$B/charge_full_design")
+health=$((100 * full / design))
+# pobor/ladowanie w W: current_now [uA] * voltage_now [uV]
+watts=$(awk -v i="$(cat "$B/current_now")" -v u="$(cat "$B/voltage_now")" 'BEGIN { printf "%.1f", i * u / 1e12 }')
+
+urg=normal
+[ "$cap" -le 10 ] && [ "$st" != "Charging" ] && urg=critical
+
+notify-send -u "$urg" -a amber "BAT0 ${cap}% ${st}" "zdrowie ${health}% | cykle ${cyc} | ${watts} W"

@@ -1,0 +1,11 @@
+#!/bin/sh
+# AMBER-OS: wybor hasla z pass w fuzzel -> schowek (czyszczony po 45 s).
+STORE="${PASSWORD_STORE_DIR:-$HOME/.password-store}"
+[ -d "$STORE" ] || { notify-send -u critical "PASS" "ERR: brak magazynu, uruchom: pass init <ID klucza GPG>"; exit 1; }
+entry=$(cd "$STORE" && find . -name '*.gpg' | sed 's|^\./||; s|\.gpg$||' | sort | fuzzel --dmenu --prompt 'pass> ') || exit 0
+[ -n "$entry" ] || exit 0
+if pass show -c "$entry" >/dev/null 2>&1; then
+    notify-send -a amber "PASS" "skopiowano: $entry (45 s)"
+else
+    notify-send -u critical -a amber "PASS" "ERR: nie odszyfrowano: $entry"
+fi

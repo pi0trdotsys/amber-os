@@ -1,0 +1,24 @@
+# AMBER-OS: zathura (PDF/EPUB). Zrodlo: ~/amber/config/zathura/zathurarc
+# Strony przebarwione na bursztynowy luminofor; Ctrl+R przelacza na oryginalne kolory.
+set font                "JetBrainsMono Nerd Font 10"
+set selection-clipboard clipboard
+set recolor             true
+set recolor-keephue     false
+set recolor-lightcolor  "#090B0A"
+set recolor-darkcolor   "#FFB000"
+set default-bg          "#090B0A"
+set default-fg          "#FFB000"
+set statusbar-bg        "#171A15"
+set statusbar-fg        "#FFB000"
+set inputbar-bg         "#171A15"
+set inputbar-fg         "#FFD36A"
+set notification-bg     "#171A15"
+set notification-fg     "#FFD36A"
+set notification-error-bg "#D64B32"
+set notification-error-fg "#090B0A"
+set highlight-color     "rgba(255,176,0,0.35)"
+set highlight-active-color "rgba(255,211,106,0.55)"
+set index-bg            "#090B0A"
+set index-fg            "#FFB000"
+set index-active-bg     "#FFB000"
+set index-active-fg     "#090B0A"

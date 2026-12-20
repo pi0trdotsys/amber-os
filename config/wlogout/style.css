@@ -1,0 +1,37 @@
+/* AMBER-OS: wlogout. Ikony z pakietu wlogout (/usr/share/wlogout/icons). */
+
+* {
+    background-image: none;
+    box-shadow: none;
+    font-family: "JetBrainsMono Nerd Font";
+}
+
+window {
+    background-color: rgba(9, 11, 10, 0.92);
+}
+
+button {
+    color: #FFB000;
+    background-color: #171A15;
+    border: 1px solid #4A3A12;
+    border-radius: 0;
+    margin: 10px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 25%;
+}
+
+button:focus, button:active, button:hover {
+    color: #FFD36A;
+    background-color: #171A15;
+    border-color: #FFB000;
+    outline-style: none;
+}
+
+#shutdown:hover { border-color: #D64B32; }
+
+#lock     { background-image: image(url("/usr/share/wlogout/icons/lock.png")); }
+#logout   { background-image: image(url("/usr/share/wlogout/icons/logout.png")); }
+#suspend  { background-image: image(url("/usr/share/wlogout/icons/suspend.png")); }
+#reboot   { background-image: image(url("/usr/share/wlogout/icons/reboot.png")); }
+#shutdown { background-image: image(url("/usr/share/wlogout/icons/shutdown.png")); }
